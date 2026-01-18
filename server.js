@@ -4,7 +4,12 @@ const morgan = require('morgan');
 const bodyParser = require('body-parser');
 const path = require('path');
 
-dotenv.config(); // Load .env variables
+// Load environment variables
+dotenv.config({ path: './config.env' });
+
+// Connect to MongoDB
+const connectDB = require('./server/database/connection');
+connectDB(); // calls mongoose.connect internally
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,7 +30,7 @@ app.use('/css', express.static(path.join(__dirname, 'assets/css')));
 app.use('/js', express.static(path.join(__dirname, 'assets/js')));
 app.use('/img', express.static(path.join(__dirname, 'assets/img')));
 
-// Load Routes
+// Routes
 app.use('/', require('./server/routes/router'));
 
 // Start server
